@@ -1,0 +1,10 @@
+model,device,median_ms,p95_ms,meets_9.8ms_budget
+1D,"CPU, 1 thread",0.307,0.367,True
+2D,"CPU, 1 thread",0.625,0.765,True
+3D,"CPU, 1 thread",20.942,21.991,False
+1D,"CPU, all threads",0.667,0.861,True
+2D,"CPU, all threads",0.718,0.991,True
+3D,"CPU, all threads",3.648,4.954,True
+1D,GPU (NVIDIA GeForce RTX 4070 SUPER),1.846,2.433,True
+2D,GPU (NVIDIA GeForce RTX 4070 SUPER),2.392,2.612,True
+3D,GPU (NVIDIA GeForce RTX 4070 SUPER),2.042,2.649,True

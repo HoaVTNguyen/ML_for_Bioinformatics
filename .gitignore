@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# raw data from Figshare (download separately)
+Train/
+Evaluation/
+
+# training intermediates
+*_ckpt.pt
+logs/
+results/Inference/
+results/LOOCV_v1Model_CNN*/
+results/summary/
