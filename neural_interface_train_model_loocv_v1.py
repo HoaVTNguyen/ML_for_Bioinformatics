@@ -78,17 +78,7 @@ for modelType in modelTypes:
     elif modelType == "3D":
         standard_model = NeuralInterface_3D(classes=4, frameSize=(1, 40, 13, 5), numNodes=num_nodes[modelType])  # v1: [32, 32, 32, 32, 256], v2: [16, 16, 16, 16, 128]
         print_model_summary(standard_model, torch.zeros([64, 1, 40, 13, 5]), printer, os.path.join(result_dir, f"model_3dcnn_summary.txt"))
-    # =====================================================================
-    # TEMPORARY RESUME PATCH (2026-12-08)
-    # Resume after crash/stop: Fold-1/2 and Fold-3 Run-1 already finished.
-    # ORIGINAL: for nF, fold in enumerate(FOLDS, start=1):
-    # REVERT: restore the original line above and delete this skip block.
-    # =====================================================================
     for nF, fold in enumerate(FOLDS, start=1):
-        # TEMPORARY: skip completed folds 1 and 2
-        if nF < 3:
-            printer(f"TEMPORARY RESUME: skipping already-finished {fold}")
-            continue
         printer(f"Training the {modelType} CNN model for {fold}")
         repeat_name = f"CNN-{modelType}_LOOCV_Fold-{nF}"
         train_folds = LOOCV_FOLDS[fold]["Train"]
@@ -130,12 +120,6 @@ for modelType in modelTypes:
         run_list = list(train_val_datasets.keys())
 
         for nR, run in enumerate(run_list, start=1):
-            # TEMPORARY RESUME: skip Fold-3 Run-1 (already saved). Keep Run-2
-            # so decoder_trainer can load CNN-3D_LOOCV_Fold-3_Run-2_45_ckpt.pt
-            # ORIGINAL: no skip here. REVERT: delete this if-block.
-            if nF == 3 and nR < 2:
-                printer(f"TEMPORARY RESUME: skipping already-finished Fold-{nF} {run}")
-                continue 
             model = deepcopy(standard_model)
             printer(f"Copy the standard model to the model for training")
             # check the model is untrained
